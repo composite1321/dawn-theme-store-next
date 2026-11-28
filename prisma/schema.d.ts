@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'b6b60050792579745831c35e3b5334c7d66be956a0312134088f8385d2a20dd3'>;
+  StorageHashBase<'ce7bacb0918dd2afd504bebd5eaf2bfe76121c70a8d87a0172541bc05a56f38a'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -350,11 +350,14 @@ export namespace Models {
     email: FieldOutputTypes['public']['User']['email'];
     first_name: FieldOutputTypes['public']['User']['first_name'];
     id: FieldOutputTypes['public']['User']['id'];
+    is_admin: FieldOutputTypes['public']['User']['is_admin'];
+    is_staff: FieldOutputTypes['public']['User']['is_staff'];
     last_modified: FieldOutputTypes['public']['User']['last_modified'];
     last_name: FieldOutputTypes['public']['User']['last_name'];
     nickname: FieldOutputTypes['public']['User']['nickname'];
     password: FieldOutputTypes['public']['User']['password'];
     phone: FieldOutputTypes['public']['User']['phone'];
+    role: FieldOutputTypes['public']['User']['role'];
     state_code: FieldOutputTypes['public']['User']['state_code'];
     zip: FieldOutputTypes['public']['User']['zip'];
     cards: public_Card[];
@@ -698,6 +701,26 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
+                readonly is_admin: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly is_staff: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
                 readonly last_modified: {
                   readonly dataType: 'pg/timestamp';
                   readonly codecId: 'pg/timestamp-date@1';
@@ -728,6 +751,13 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly phone: {
+                  readonly dataType: 'pg/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 255 };
+                  readonly many: false;
+                };
+                readonly role: {
                   readonly dataType: 'pg/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
@@ -1047,6 +1077,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly is_admin: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly is_staff: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
               readonly last_modified: {
                 readonly nullable: false;
                 readonly type: {
@@ -1080,6 +1118,14 @@ type ContractBase = Omit<
                 };
               };
               readonly phone: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 255 };
+                };
+              };
+              readonly role: {
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
@@ -1134,11 +1180,14 @@ type ContractBase = Omit<
                 readonly email: { readonly column: 'email' };
                 readonly first_name: { readonly column: 'first_name' };
                 readonly id: { readonly column: 'id' };
+                readonly is_admin: { readonly column: 'is_admin' };
+                readonly is_staff: { readonly column: 'is_staff' };
                 readonly last_modified: { readonly column: 'last_modified' };
                 readonly last_name: { readonly column: 'last_name' };
                 readonly nickname: { readonly column: 'nickname' };
                 readonly password: { readonly column: 'password' };
                 readonly phone: { readonly column: 'phone' };
+                readonly role: { readonly column: 'role' };
                 readonly state_code: { readonly column: 'state_code' };
                 readonly zip: { readonly column: 'zip' };
               };

@@ -1,10 +1,35 @@
 import type { NextApiRequest, NextApiResponse } from "next";
+import jwt from 'jsonwebtoken'
+import * as argon2 from 'argon2'
+import { db } from "@/prisma/db";
 
-export default function handler(
+export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  res.status(200).json({
-    message: "Hello World!",
-  });
+
+  if(req.method){
+    const userReq = req.body
+
+    const User = await db.orm.public.User.first({ email:userReq.email })
+
+    if(User){
+      const isVerifed = await argon2.verify(User.password,userReq.password)
+      if(isVerifed){
+        const UserSub = {
+          id:User.id,
+          email:User.email
+        }
+        const secret = process.env.JWT_SECRET;
+        const token = jwt.sign(UserSub, secret, {
+           expiresIn: "1h"
+        })
+        res.status(200).json({ token })
+      }
+    }else{
+      res.status(200).json({
+        msg: "Wrong Credentials",
+      });
+    }
+  }
 }

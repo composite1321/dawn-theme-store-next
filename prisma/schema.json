@@ -447,6 +447,20 @@
                   "kind": "scalar"
                 }
               },
+              "is_admin": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "is_staff": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
               "last_modified": {
                 "nullable": false,
                 "type": {
@@ -488,6 +502,16 @@
                 }
               },
               "phone": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 255
+                  }
+                }
+              },
+              "role": {
                 "nullable": false,
                 "type": {
                   "codecId": "sql/varchar@1",
@@ -576,6 +600,12 @@
                 "id": {
                   "column": "id"
                 },
+                "is_admin": {
+                  "column": "is_admin"
+                },
+                "is_staff": {
+                  "column": "is_staff"
+                },
                 "last_modified": {
                   "column": "last_modified"
                 },
@@ -590,6 +620,9 @@
                 },
                 "phone": {
                   "column": "phone"
+                },
+                "role": {
+                  "column": "role"
                 },
                 "state_code": {
                   "column": "state_code"
@@ -969,6 +1002,24 @@
                   },
                   "nullable": false
                 },
+                "is_admin": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "is_staff": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
                 "last_modified": {
                   "codecId": "pg/timestamp-date@1",
                   "dataType": "pg/timestamp",
@@ -1006,6 +1057,14 @@
                   }
                 },
                 "phone": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 255
+                  }
+                },
+                "role": {
                   "codecId": "sql/varchar@1",
                   "dataType": "pg/varchar",
                   "nullable": false,
@@ -1056,7 +1115,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b6b60050792579745831c35e3b5334c7d66be956a0312134088f8385d2a20dd3"
+    "storageHash": "ce7bacb0918dd2afd504bebd5eaf2bfe76121c70a8d87a0172541bc05a56f38a"
   },
   "capabilities": {
     "postgres": {
