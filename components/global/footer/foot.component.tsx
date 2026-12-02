@@ -62,7 +62,7 @@ const Foot:React.FC<FootProps> = ({logos}) => {
             </div>
         </div>
       </div>
-      <div className="footer-foot-logos w-1/4 flex gap-3 xl:mr-[18%]">
+      <div className="footer-foot-logos w-1/4 xl:pr-12 flex justify-end gap-3">
             {logos && logos.map((l:string) => <Image key={l} src={l} alt='logo' width={40} height={10} />)}
       </div>
     </div>

@@ -27,8 +27,8 @@ const Content:React.FC<ContentProps> = ({logo,quickLinks,infoLinks,socialIconsPa
             <h3 className="css-text-desktop-h2 font-bold">Info</h3>
             {infoLinks && infoLinks.map((l:ILink) => <Link className='block my-2' key={l.link} href={l.path}>{l.link}</Link>)}
           </div>
-          <div className="footer-content-column w-2/4">
-            <Image className='block xl:ml-[15%]' src={logo} alt='logo' width={200} height={100} />
+          <div className="footer-content-column w-2/4 xl:pr-12">
+            <Image className='block ml-auto' src={logo} alt='logo' width={200} height={100} />
           </div>
         </div>
         <div className="footer-content-row xl:my-8 flex justify-between items-center">
@@ -41,7 +41,7 @@ const Content:React.FC<ContentProps> = ({logo,quickLinks,infoLinks,socialIconsPa
                 </div>
             </form>
           </div>
-          <div className="footer-content-column w-2/4 xl:pl-[7.5%] flex gap-5 items-center">
+          <div className="footer-content-column w-2/4 xl:pr-12 justify-end flex gap-5 items-center">
             {socialIconsPaths && socialIconsPaths.map((p:string) => <Image className='w-4 h-4'  key={p} src={p} alt='icon' width={20} height={20} />)}
           </div>
         </div>

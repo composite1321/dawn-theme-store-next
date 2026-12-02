@@ -1,15 +1,17 @@
-import Footer from "./footer/footer.component";
-import Hero from "./hero.component";
-import Layout from "./layout.component";
-import Nav from "./nav.component";
-import { ProductsComponents } from "./products";
 import SEO from "./seo.component";
+import Nav from "./nav.component";
+import Hero from "./hero.component";
+import Footer from "./footer/footer.component";
+import { ProductsComponents } from "./products";
+import { CarouselComponents } from "./carousel";
+import Layout from "./layout.component";
 
 export const GlobalComponents = {
-    Nav,
-    Footer,
     SEO,
+    Nav,
     Hero,
+    Footer,
     ProductsComponents,
+    CarouselComponents,
     Layout
 }

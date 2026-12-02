@@ -46,15 +46,15 @@ const Feature:React.FC<FeatureProps> = ({img1,img2,img3}) => {
       </div>
       <div className="home-fearure-imgs-wrapper lg:w-1/3 flex flex-col justify-center gap-3">
         <div className="home-feature-sub-img-wrapper cursor-pointer" onMouseEnter={(e)=>animateFootIn(e)} onMouseLeave={(e)=>animateFootOut(e)}> 
-          <Image className='w-[93.5%] pointer-events-none' src={img2} alt='home-feature-main-img' width={700} height={600}/>
-          <div   className="home-feature-img-foot pointer-events-none w-[93.5%] p-5 bg-neutral-300 transition-all">
+          <Image className='w-[95%] pointer-events-none' src={img2} alt='home-feature-main-img' width={700} height={600}/>
+          <div   className="home-feature-img-foot pointer-events-none w-[95%] p-5 bg-neutral-300 transition-all">
             Bags
             <FontAwesomeIcon className='ml-2' icon={faArrowRight} />
           </div>
         </div>
         <div className="home-feature-sub-img-wrapper cursor-pointer" onMouseEnter={(e)=>animateFootIn(e)} onMouseLeave={(e)=>animateFootOut(e)}> 
-          <Image className='w-[93.5%] pointer-events-none ' src={img3} alt='home-feature-main-img' width={700} height={600}/>
-          <div   className="home-feature-img-foot  pointer-events-none w-[93.5%] p-5 bg-neutral-300 transition-all">
+          <Image className='w-[95%] pointer-events-none ' src={img3} alt='home-feature-main-img' width={700} height={600}/>
+          <div   className="home-feature-img-foot  pointer-events-none w-[95%] p-5 bg-neutral-300 transition-all">
             Bags
             <FontAwesomeIcon className='ml-2' icon={faArrowRight} />
           </div>
