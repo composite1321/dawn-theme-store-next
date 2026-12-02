@@ -56,7 +56,7 @@ async function main() {
       img_url: "/assets/product-8.png",
       name: "Cotton Polo Shirt",
       price: 150,
-      in_stock: 45,
+      in_stock: 45, 
       description: "Classic cotton polo shirt with a modern fit.",
     },
     {

@@ -1,6 +1,6 @@
 import React from 'react'
 import Nav from './nav.component'
-import Footer from './footer.component'
+import Footer from './footer/footer.component'
 import SEO from './seo.component'
 
 const Layout:React.FC<{ children:React.ReactNode }> = ({children}) => {

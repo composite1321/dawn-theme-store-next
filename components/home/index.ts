@@ -1,7 +1,11 @@
+import Feature from "./feature.component";
+import SubFeature from "./sub-feature.component";
 import Title from "./title.component";
-import { ProductsComponents } from "./products";
+import Video from "./video.component";
 
 export const HomeComponents = {
     Title,
-    ProductsComponents
+    Feature,
+    Video,
+    SubFeature
 }
