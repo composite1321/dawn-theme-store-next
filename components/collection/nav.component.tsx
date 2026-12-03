@@ -1,6 +1,6 @@
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import gsap from 'gsap'
 import useCollectionNavMenu from '@/hooks/state/useCollectionNavMenu'
 import useCollectionNavMenuRefs from '@/hooks/refs/useCollectionNavMenuRefs'
@@ -27,20 +27,24 @@ const Nav = () => {
     }
 
     const setFilteringItemsEffect = () =>{
-        let tmpArr = [
-            state?.items.availability,
-            state?.items.price,
-            state?.items.color,
-            state?.items.bestSelling,
-            state?.items.products
+        const tmpArr = [
+            state?.items.availability as string,
+            state?.items.price as string,
+            state?.items.color as string,
+            state?.items.bestSelling as string,
+            state?.items.products as string
         ]
         setFilteringChoice(tmpArr)
     }
 
 
-    useEffect(()=>{
-        setFilteringItemsEffect()
-    },[state])
+   useEffect(() => {
+    const id = setTimeout(() => {
+        setFilteringItemsEffect();
+    }, 0);
+
+    return () => clearTimeout(id);
+}, [state]);
 
   return (
     <div className='collection-nav my-[50px] px-[80px] flex justify-between items-center'>

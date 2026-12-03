@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { GlobalComponents } from '..'
 import { useSelector } from 'react-redux'
 import { State } from '@/controller/reducers/root.reducer'
+import * as Intefaces from '@/controller/intefaces'
 import gsap from 'gsap'
 const Products = () => {
 
@@ -26,7 +27,7 @@ const Products = () => {
 
   return (
     <div ref={productsRef} className='products md:flex md:justify-center md:items-start md:flex-wrap md:gap-3 xl:px-12'>
-      {products && products.map(p => <GlobalComponents.ProductsComponents.Item 
+      {products && products.map((p:Intefaces.IProduct) => <GlobalComponents.ProductsComponents.Item 
                             key={`product-key-${p.id}`} 
                             in_stock={p.in_stock}
                             img_url={p.img_url} 

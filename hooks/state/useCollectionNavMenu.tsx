@@ -1,15 +1,13 @@
 import { stat } from 'fs'
-import React, { useEffect, useState } from 'react'
+import React, { SetStateAction, useEffect, useState } from 'react'
 
 interface IState {
     items:{
-        availability:string;
-        price:string;
-        color:string;
-        bestSelling:string;
-        products:string;    
+        [key:string]:IELState
     }
-    dispatch:any
+    dispatch:{
+        [key:string]:(state:IELState) => any
+    }
 }
 
 interface IELState{
@@ -27,22 +25,25 @@ const useCollectionNavMenu = () => {
   const [state,setState] = useState<IState | null>(null)
 
   useEffect(()=>{
-    setState({
-        items:{
-            availability,
-            price,
-            color,
-            bestSelling,
-            products
-        },
-        dispatch:{
-            setAvailability,
-            setPrice,
-            setColor,
-            setBestSelling,
-            setProducts
-        }
-    })
+    const id = setTimeout(() => {
+        setState({
+            items:{
+                availability,
+                price,
+                color,
+                bestSelling,
+                products
+            },
+            dispatch:{
+                setAvailability,
+                setPrice,
+                setColor,
+                setBestSelling,
+                setProducts
+            }
+        })
+    }, 0)
+    return clearTimeout(id)
   },[availability,price,color,bestSelling,products])
 
   return { state, setState }
