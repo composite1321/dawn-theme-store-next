@@ -34,31 +34,49 @@ const Foot:React.FC<FootProps> = ({logos}) => {
   }
 
   return (
-    <div className='footer-foot px-12 pb-[200px] flex justify-between items-center'>
+    <div className='footer-foot flex justify-between items-center'>
       <div className="footer-foot-menus w-1/4 flex gap-5    ">
         <div className="footer-foot-menu-wrapper relative top-0 left-0 w-[100%]">
             <div onClick={()=>handleMenu(regionMenuRef.current)} className="footer-foot-menu-header cursor-pointer hover:bg-neutral-300 transition-all p-3 border-1 border-neutral-300">{activeRegion.name}</div>
-            <div ref={regionMenuRef} className="footer-foot-menu hidden w-[100%] absolute top-14 left-1/2 -translate-x-1/2 p-3 border-1 border-neutral-300">
-                <div onClick={(e:any)=>setActiveRegion({
+            <div ref={regionMenuRef} className="footer-foot-menu hidden w-[100%] absolute top-14 left-1/2 -translate-x-1/2 p-3">
+                <div onClick={(e:any)=>{
+                    setActiveRegion({
                     name:e.target.textContent,
                     val:e.target.dataset.val
-                })} data-val="EU" className="footer-foot-menu-item p-3 transition-all hover:bg-neutral-300 cursor-pointer">EU - EURO </div>
-                <div onClick={(e:any)=>setActiveRegion({
+                })
+                handleMenu(regionMenuRef.current    )
+                }} data-val="EU" className="footer-foot-menu-item p-3 transition-all hover:bg-neutral-300 cursor-pointer">EU - EURO </div>
+                <div onClick={(e:any)=>{
+                    setActiveRegion({
                     name:e.target.textContent,
                     val:e.target.dataset.val
-                })} data-val="USD" className="footer-foot-menu-item p-3 transition-all hover:bg-neutral-300 cursor-pointer">US - USD</div>
-                <div onClick={(e:any)=>setActiveRegion({
+                })
+                handleMenu(regionMenuRef.current    )
+                }} data-val="USD" className="footer-foot-menu-item p-3 transition-all hover:bg-neutral-300 cursor-pointer">US - USD</div>
+                <div onClick={(e:any)=>{
+                    setActiveRegion({
                     name:e.target.textContent,
                     val:e.target.dataset.val
-                })} data-val="CAD" className="footer-foot-menu-item p-3 transition-all hover:bg-neutral-300 cursor-pointer">CA - CAD</div>
+                })
+                handleMenu(regionMenuRef.current    )
+                }} data-val="CAD" className="footer-foot-menu-item p-3 transition-all hover:bg-neutral-300 cursor-pointer">CA - CAD</div>
             </div>
         </div>
         <div className="footer-foot-menu-wrapper relative top-0 left-0 w-[100%]">
             <div onClick={()=>handleMenu(languageMenuRef.current)} className="footer-foot-menu-header cursor-pointer hover:bg-neutral-300 transition-all p-3 border-1 border-neutral-300">{activeLanguage}</div>
-            <div ref={languageMenuRef} className="footer-foot-menu hidden w-[100%] absolute top-14 left-1/2 -translate-x-1/2 p-3 border-1 border-neutral-300">
-                <div onClick={(e:any)=>setActiveLanguage(e.target.textContent)} className="footer-foot-menu-item cursor-pointer transition-all p-2 hover:bg-neutral-300">English</div>
-                <div onClick={(e:any)=>setActiveLanguage(e.target.textContent)} className="footer-foot-menu-item cursor-pointer transition-all p-2 hover:bg-neutral-300">US English</div>
-                <div onClick={(e:any)=>setActiveLanguage(e.target.textContent)} className="footer-foot-menu-item cursor-pointer transition-all p-2 hover:bg-neutral-300">France</div>
+            <div ref={languageMenuRef} className="footer-foot-menu hidden w-[100%] absolute top-14 left-1/2 -translate-x-1/2 p-3">
+                <div onClick={(e:any)=>{
+                    setActiveLanguage(e.target.textContent)
+                    handleMenu(languageMenuRef.current)
+                    }} className="footer-foot-menu-item cursor-pointer transition-all p-2 hover:bg-neutral-300">English</div>
+                <div onClick={(e:any)=>{
+                    setActiveLanguage(e.target.textContent)
+                    handleMenu(languageMenuRef.current)
+                    }} className="footer-foot-menu-item cursor-pointer transition-all p-2 hover:bg-neutral-300">US English</div>
+                <div onClick={(e:any)=>{
+                    setActiveLanguage(e.target.textContent)
+                    handleMenu(languageMenuRef.current)
+                    }} className="footer-foot-menu-item cursor-pointer transition-all p-2 hover:bg-neutral-300">France</div>
             </div>
         </div>
       </div>

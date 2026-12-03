@@ -4,7 +4,7 @@ import Foot from './foot.component'
 
 const Footer = () => {
   return (
-    <div className='footer'>
+    <div className='footer lg:px-[80px] lg:pb-[200px]'>
       <Content 
         logo='/assets/main-logo.png'
         quickLinks={[

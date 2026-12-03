@@ -27,7 +27,7 @@ const Products = () => {
   return (
     <div ref={productsRef} className='products md:flex md:justify-center md:items-start md:flex-wrap md:gap-3 xl:px-12'>
       {products && products.map(p => <GlobalComponents.ProductsComponents.Item 
-                            key={p.id} 
+                            key={`product-key-${p.id}`} 
                             in_stock={p.in_stock}
                             img_url={p.img_url} 
                             name={p.name} 
