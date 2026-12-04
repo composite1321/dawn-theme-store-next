@@ -1,15 +1,14 @@
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import gsap from 'gsap'
-import useCollectionNavMenu from '@/hooks/state/useCollectionNavMenu'
+import useCollectionNavMenu, { IELState } from '@/hooks/state/useCollectionNavMenu'
 import useCollectionNavMenuRefs from '@/hooks/refs/useCollectionNavMenuRefs'
-import { mutateCategory } from '@/lib/mutateCategory'
+import { NavComponents } from './nav'
+import FilteringChoice from './nav/filtering-choice.component'
 const Nav = () => {
 
     const { availabiltyMenuRef,priceMenuRef,colorMenuRef,bestSellingMenuRef,productsMenuRef } = useCollectionNavMenuRefs()
     const { state, setState } = useCollectionNavMenu()
-    const [filteringChoice,setFilteringChoice] = useState<string[]>([])
+    const [filteringChoice,setFilteringChoice] = useState<IELState[]>([])
 
     const handleMenu = (ref:HTMLDivElement | null) =>{
         if(ref){
@@ -28,17 +27,17 @@ const Nav = () => {
 
     const setFilteringItemsEffect = () =>{
         const tmpArr = [
-            state?.items.availability as string,
-            state?.items.price as string,
-            state?.items.color as string,
-            state?.items.bestSelling as string,
-            state?.items.products as string
+            state?.items.availability as IELState,
+            state?.items.price as IELState,
+            state?.items.color as IELState,
+            state?.items.bestSelling as IELState,
+            state?.items.products as IELState
         ]
         setFilteringChoice(tmpArr)
     }
 
 
-   useEffect(() => {
+useEffect(() => {
     const id = setTimeout(() => {
         setFilteringItemsEffect();
     }, 0);
@@ -50,188 +49,90 @@ const Nav = () => {
     <div className='collection-nav my-[50px] px-[80px] flex justify-between items-center'>
       <div className="collection-nav-column w-1/4 flex gap-5">
         Filter:
-        <div className="collection-nav-menu-wrapper relative top-0 left-0">
-            <div onClick={()=>handleMenu(availabiltyMenuRef.current)} className="collection-nav-menu-header cursor-pointer">
-                Availability 
-                <FontAwesomeIcon className='ml-2' icon={faChevronDown} />
-            </div>
-            <div ref={availabiltyMenuRef} className="collection-nav-menu hidden w-max cursor-pointer p-2 absolute top-12 left-1/2 -translate-x-1/2 bg-white">
-                <div onClick={(e:any)=>{
-                    handleMenu(availabiltyMenuRef.current)
-                    state.dispatch.setAvailability({
-                        name:"Availabilty",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }} className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 1
-                </div>
-                <div  onClick={(e:any)=>{
-                    handleMenu(availabiltyMenuRef.current)
-                    state.dispatch.setAvailability({
-                        name:"Availabilty",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 2
-                </div>
-                <div onClick={(e:any)=>{
-                    handleMenu(availabiltyMenuRef.current)
-                    state.dispatch.setAvailability({
-                        name:"Availabilty",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }} className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 3
-                </div>
-            </div>
-        </div>
-        <div className="collection-nav-menu-wrapper relative top-0 left-0">
-            <div onClick={()=>handleMenu(priceMenuRef.current)} className="collection-nav-menu-header">
-                Price 
-                <FontAwesomeIcon className='ml-2' icon={faChevronDown} />
-            </div>
-              <div ref={priceMenuRef} className="collection-nav-menu w-max hidden cursor-pointer p-2 absolute top-12 left-1/2 -translate-x-1/2 bg-white">
-                <div onClick={(e)=>{
-                    handleMenu(priceMenuRef.current)
-                    state.dispatch.setPrice({
-                        name:"Price",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }} className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 1
-                </div>
-                <div onClick={(e)=>{
-                    handleMenu(priceMenuRef.current)
-                    state.dispatch.setPrice({
-                        name:"Price",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }} className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 2
-                </div>
-                <div onClick={(e)=>{
-                    handleMenu(priceMenuRef.current)
-                    state.dispatch.setPrice({
-                        name:"Price",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }} className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 3
-                </div>
-            </div>
-        </div>
-        <div className="collection-nav-menu-wrapper relative top-0 left-0">
-            <div onClick={()=>handleMenu(colorMenuRef.current)} className="collection-nav-menu-header">
-                Color
-                <FontAwesomeIcon className='ml-2' icon={faChevronDown} />
-            </div>
-              <div ref={colorMenuRef} className="collection-nav-menu w-max hidden cursor-pointer p-2 absolute top-12 left-1/2 -translate-x-1/2 bg-white">
-                <div onClick={(e)=>{
-                    handleMenu(colorMenuRef.current)
-                    state.dispatch.setColor({
-                        name:"Color",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}  className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 1
-                </div>
-                <div onClick={(e)=>{
-                    handleMenu(colorMenuRef.current)
-                    state.dispatch.setColor({
-                        name:"Color",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}   className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 2
-                </div>
-                <div onClick={(e)=>{
-                    handleMenu(colorMenuRef.current)
-                    state.dispatch.setColor({
-                        name:"Color",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}   className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 3
-                </div>
-            </div>
-        </div>
-      </div>
-      <div className="collection-nav-column w-max w-1/4 flex gap-5 items-center">
-        <p className='font-bold'>Filtering Choice:</p>
-        <div className='ml-2 flex gap-5'>{filteringChoice.map((f:string,i:number) => <p className='w-max' key={`filtering-choice-key-${i}`}>{f?.name} <div className='font-bold w-max'>{mutateCategory(f?.category)}</div></p>)}</div>
-      </div>
+        <NavComponents.MenuWrapper>
+            <NavComponents.ActiveItem 
+                active={state?.items?.availability?.name} 
+                innerRef={availabiltyMenuRef} 
+                handleMenu={handleMenu} 
+            />
+            <NavComponents.Menu 
+                category1='Category 1'
+                category2='Category 2'
+                category3='Category 3'
+                innerRef={availabiltyMenuRef}
+                state={state}
+                stateKey="availability"
+                setStateKey="setAvailability"
+            />
+        </NavComponents.MenuWrapper>
+         <NavComponents.MenuWrapper>
+            <NavComponents.ActiveItem 
+                active={state?.items?.price?.name} 
+                innerRef={priceMenuRef} 
+                handleMenu={handleMenu} 
+            />
+            <NavComponents.Menu 
+                category1='Category 1'
+                category2='Category 2'
+                category3='Category 3'
+                innerRef={priceMenuRef}
+                state={state}
+                stateKey="price"
+                setStateKey="setPrice"
+            />
+        </NavComponents.MenuWrapper>
+        <NavComponents.MenuWrapper>
+            <NavComponents.ActiveItem 
+                active={state?.items?.color?.name} 
+                innerRef={colorMenuRef} 
+                handleMenu={handleMenu} 
+            />
+            <NavComponents.Menu 
+                category1='Category 1'
+                category2='Category 2'
+                category3='Category 3'
+                innerRef={colorMenuRef}
+                state={state}
+                stateKey="color"
+                setStateKey="setColor"
+            />
+        </NavComponents.MenuWrapper>
+     </div>
+      <FilteringChoice items={filteringChoice} />
       <div className="collection-nav-column w-1/4 justify-end flex gap-5">
-        Sort By:
-        <div className="collection-nav-menu-wrapper relative top-0 left-0">
-            <div onClick={()=>handleMenu(bestSellingMenuRef.current)} className="collection-nav-menu-header">
-                Best Selling
-                <FontAwesomeIcon className='ml-2' icon={faChevronDown} />
-            </div>
-              <div ref={bestSellingMenuRef} className="collection-nav-menu w-max hidden cursor-pointer p-2 absolute top-12 left-1/2 -translate-x-1/2 bg-white">
-                <div onClick={(e)=>{
-                    handleMenu(colorMenuRef.current)
-                    state.dispatch.setBestSelling({
-                        name:"Best Selling",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}   className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 1
-                </div>
-                <div onClick={(e)=>{
-                    handleMenu(colorMenuRef.current)
-                    state.dispatch.setBestSelling({
-                        name:"Best Selling",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}   className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 2
-                </div>
-                <div onClick={(e)=>{
-                    handleMenu(bestSellingMenuRef.current)
-                    state.dispatch.setBestSelling({
-                        name:"Best Selling",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}   className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 3
-                </div>
-            </div>
-        </div>
-        <div className="collection-nav-menu-wrapper relative top-0 left-0">
-            <div onClick={()=>handleMenu(productsMenuRef.current)} className="collection-nav-menu-header">
-                Products
-                <FontAwesomeIcon className='ml-2' icon={faChevronDown} />
-            </div>
-              <div ref={productsMenuRef} className="collection-nav-menu w-max hidden cursor-pointer p-2 absolute top-12 left-1/2 -translate-x-1/2 bg-white">
-                <div  onClick={(e)=>{
-                    handleMenu(productsMenuRef.current)
-                    state.dispatch.setProducts({
-                        name:"Products",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}    className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 1
-                </div>
-                <div  onClick={(e)=>{
-                    handleMenu(productsMenuRef.current)
-                    state.dispatch.setProducts({
-                        name:"Products",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}    className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 2
-                </div>
-                <div  onClick={(e)=>{
-                    handleMenu(productsMenuRef.current)
-                    state.dispatch.setProducts({
-                        name:"Products",
-                        category:Number(e.target.textContent.split(" ")[1])
-                    })
-                }}    className="collection-nav-menu-item px-4 py-2 hover:bg-neutral-300">
-                    Category 3
-                </div>
-            </div>
-        </div>
+          Sort By:
+          <NavComponents.MenuWrapper>
+            <NavComponents.ActiveItem 
+                active={state?.items?.bestSelling?.name} 
+                innerRef={bestSellingMenuRef} 
+                handleMenu={handleMenu} 
+            />
+            <NavComponents.Menu 
+                category1='Category 1'
+                category2='Category 2'
+                category3='Category 3'
+                innerRef={bestSellingMenuRef}
+                state={state}
+                stateKey="bestSelling"
+                setStateKey="setBestSelling"
+            />
+        </NavComponents.MenuWrapper>
+          <NavComponents.MenuWrapper>
+            <NavComponents.ActiveItem 
+                active={state?.items?.products?.name} 
+                innerRef={productsMenuRef} 
+                handleMenu={handleMenu} 
+            />
+            <NavComponents.Menu 
+                category1='Category 1'
+                category2='Category 2'
+                category3='Category 3'
+                innerRef={productsMenuRef}
+                state={state}
+                stateKey="products"
+                setStateKey="setProducts"
+            />
+        </NavComponents.MenuWrapper>
       </div>
     </div>
   )

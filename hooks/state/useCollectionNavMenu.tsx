@@ -10,7 +10,7 @@ interface IState {
     }
 }
 
-interface IELState{
+export interface IELState{
     name:string;
     category:number;
 }
@@ -43,7 +43,6 @@ const useCollectionNavMenu = () => {
             }
         })
     }, 0)
-    return clearTimeout(id)
   },[availability,price,color,bestSelling,products])
 
   return { state, setState }

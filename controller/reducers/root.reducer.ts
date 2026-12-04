@@ -10,4 +10,4 @@ export const reducers = combineReducers({
 })
 
 
-export type State = ReturnType<typeof reducers>
+export type State = ReturnType<typeof reducers> 
