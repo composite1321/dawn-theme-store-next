@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import gsap from 'gsap'
 import useCollectionNavMenu, { IELState } from '@/hooks/state/useCollectionNavMenu'
 import useCollectionNavMenuRefs from '@/hooks/refs/useCollectionNavMenuRefs'
-import { NavComponents } from './nav'
-import FilteringChoice from './nav/filtering-choice.component'
+import { NavComponents } from '.'
+import FilteringChoice from './filtering-choice.component'
 const Nav = () => {
 
     const { availabiltyMenuRef,priceMenuRef,colorMenuRef,bestSellingMenuRef,productsMenuRef } = useCollectionNavMenuRefs()

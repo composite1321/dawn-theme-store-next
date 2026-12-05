@@ -1,11 +1,20 @@
 import React from 'react'
+import * as Intefaces from '@/controller/intefaces'
+import Item from './item.component'
 
-const View = () => {
+
+interface ViewProps{
+  viewRef:HTMLDivElement
+  itemRef:HTMLDivElement
+  products:Intefaces.IProduct[]
+}
+
+const View:React.FC<ViewProps> = ({products,viewRef,itemRef}) => {
   return (
-    <div>
-      
+    <div ref={viewRef} className='carousel-view py-5 flex justify-start items-start'>
+      {products && products.map((p:Intefaces.IProduct,i:number) => <Item key={`carousel-item-key-${i}`} product={p} itemRef={i === 0 ? itemRef : undefined}  />)}
     </div>
   )
 }
 
-export default View
+export default View 

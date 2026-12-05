@@ -1,6 +1,6 @@
-import Nav from "./nav.component";
+import { NavComponents } from "./nav";
 
 
 export const CollectionComponents = {
-    Nav
+    NavComponents
 }
