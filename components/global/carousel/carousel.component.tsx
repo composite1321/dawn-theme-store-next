@@ -4,18 +4,17 @@ import axios from 'axios';
 import * as Interfaces from '@/controller/intefaces'
 import Button from './button.component';
 import gsap from 'gsap';
-const Carousel = () => {
+
+interface CarouselProps{
+  products:Interfaces.IProduct[]
+}
+const Carousel:React.FC<CarouselProps> = ({products}) => {
 
   const itemRef = useRef<HTMLDivElement | null>(null);
   const viewRef = useRef<HTMLDivElement | null>(null);
-  const [products,setProducts] = useState<Interfaces.IProduct[]>([])
   const [count,setCount] = useState<number>(0);
 
-  const tmpFetchProducts = async() =>{
-    const res = await axios.get('/api/product?type=all')
-    const data = await res.data
-    setProducts(data.products)
-  }
+ 
 
   const onCarouselButtonClickPrev = (isLeft:boolean) =>{
     if(count < 1){

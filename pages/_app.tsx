@@ -1,5 +1,6 @@
 import "@/styles/fonts.css";
 import "@/styles/colors.css";
+import "@/styles/animations.css";
 import "@/styles/globals.css";
 import "@/styles/styles.css";
 import type { AppProps } from "next/app";

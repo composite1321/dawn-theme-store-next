@@ -1,3 +1,6 @@
 .collection-nav-menu,.footer-foot-menu{
     box-shadow: 0px 0px 50px rgba(0,0,0,0.15);
 }
+.details-accordion-item-content{
+    animation: fadeIn 0.3s ease-in-out forwards;
+}

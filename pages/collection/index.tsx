@@ -1,13 +1,23 @@
 import { CollectionComponents } from '@/components/collection'
 import { GlobalComponents } from '@/components/global'
-import React from 'react'
-
+import React, { useState } from 'react'
+import * as Intefaces from '@/controller/intefaces'
+import axios from 'axios'
 const Page = () => {
+
+  const [products,setProducts] = useState<Intefaces.IProduct[]>([])
+
+  const fetchTmpProducts = async()=>{
+    const res = await axios.get('/api/product?type=all')
+    const data = await res.data
+    setProducts(data.products)
+  }
+
   return (
     <GlobalComponents.Layout>
       <h1 className="css-text-desktop-h0 px-[80px] mt-[100px]">Tote Bags</h1>
       <CollectionComponents.NavComponents.Nav />
-      <GlobalComponents.CarouselComponents.Carousel />
+      <GlobalComponents.CarouselComponents.Carousel products={products} />
     </GlobalComponents.Layout>
   )
 }
