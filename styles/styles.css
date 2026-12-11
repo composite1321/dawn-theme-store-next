@@ -4,3 +4,12 @@
 .details-accordion-item-content{
     animation: fadeIn 0.3s ease-in-out forwards;
 }
+.cart-item-icon{
+    transition: all 0.1s ease-in-out;
+}
+.cart-item-icon:hover{
+    color:red;
+}
+.article-content ul{
+    list-style-type: disc;
+}

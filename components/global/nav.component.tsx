@@ -6,7 +6,7 @@ import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 
 const Nav = () => {
   return (
-    <div className="nav py-[20px] px-[80px] flex justify-between items-center">
+    <div className="nav border-b-1 border-neutral-200 py-[20px] px-[80px] flex justify-between items-center">
       <div className="nav-column flex">
         <Image className='mr-12' src="/assets/main-logo.png" width={100} height={80} alt='logo' />
         <div className="nav-links flex gap-5">

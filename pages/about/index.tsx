@@ -1,0 +1,34 @@
+import { AboutComponents } from '@/components/about'
+import { GlobalComponents } from '@/components/global'
+import React from 'react'
+
+const Page = () => {
+  return (
+    <GlobalComponents.Layout>
+      <div className='p-[80px]'>
+        <AboutComponents.Gallery 
+          imgs={[
+            "/assets/about-1.png",
+            "/assets/about-2.png",
+            "/assets/about-3.png"
+          ]}
+          />
+        <AboutComponents.Article 
+          title="About"
+          content={[
+            `Mlouye’s founder and creative director Meb Rure hails from an industrial design background. In 2015, Meb decided to change gears and turn her energy towards Mlouye, a collection of exceptional handbags. Focusing on quality material, good design, craftsmanship and sustainability, Mlouye reflects the epitome of quality over quantity.`,
+            `Meb was highly inspired by the Bauhaus Movement's artists and architects. From Mies van der Rohe's works to Kandinsky's paintings, to Aalto's furniture, she acquired a rationalist vision of design by gleaning how they served a utilitarian purpose in a cleverly simple way. Mlouye merges industrial design and fashion, creating functional handbags made of luxurious and honest materials to improve people's lives in small but important ways.`,
+            `Innovation being the key factor alongside aesthetic, Mlouye has brought unexpected shapes with smart details, functionality and a new luxury feel with a contemporary price point.`,
+            `Istanbul is where Mlouye was born, the company's headquarters is now split between the US, and Turkey.`
+          ]}
+          />
+      </div>
+      <AboutComponents.Feature 
+          title="Our quality promise"
+          content="Quality is never an accident. It is always the result of intelligent effort. We spend most of our time and energy for good design and to achieve high quality. Every single detail from material to technique is thought through with obsessive attention. If our product doesn't satisfy you, we'll take it back."
+      />
+    </GlobalComponents.Layout>
+  )
+}
+
+export default Page

@@ -1,6 +1,6 @@
 import { CollectionComponents } from '@/components/collection'
 import { GlobalComponents } from '@/components/global'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import * as Intefaces from '@/controller/intefaces'
 import axios from 'axios'
 const Page = () => {
@@ -12,6 +12,12 @@ const Page = () => {
     const data = await res.data
     setProducts(data.products)
   }
+
+  useEffect(()=>{
+    setTimeout(() => {
+      fetchTmpProducts()
+    }, 0);
+  },[])
 
   return (
     <GlobalComponents.Layout>

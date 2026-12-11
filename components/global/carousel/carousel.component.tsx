@@ -36,12 +36,6 @@ const Carousel:React.FC<CarouselProps> = ({products}) => {
     gsap.to(viewRef.current,{ease:'power4.inOut', x:(itemRef.current?.clientWidth + mx) * count * (-1),duration:1})
   },[count])
 
-  useEffect(()=>{
-    setTimeout(() => {
-      tmpFetchProducts()
-    }, 100);
-  },[])
-
   return (
     <div className='carousel relative top-0 left-0 w-[100%] overflow-hidden'>
       <Button 
