@@ -63,7 +63,7 @@ const Form = () => {
         <label className='block mb-2' htmlFor="">Phone:</label>
         <input type="text" className="w-[100%]  border-1 border-neutral-300 p-2 outline-none w-[100%]" />
       </div>
-      <button className="block mx-auto w-[97.8%] my-4 p-2 bg-blue-300 hover:bg-blue-500 rounded-md font-bold text-white transition-all">Login</button>
+      <button className="block mx-auto w-[97.8%] my-4 p-2 bg-neutral-700 hover:bg-neutral-900 rounded-md font-bold text-white transition-all">Register</button>
     </form>
   )
 }

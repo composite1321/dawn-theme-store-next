@@ -11,7 +11,7 @@ const Form = () => {
         <label className='block mb-2' htmlFor="">Password:</label>
         <input type="text" className="w-[100%]  border-1 border-neutral-300 p-2 outline-none w-[100%]" />
       </div>
-      <button className="block mx-auto w-[97.8%] my-4 p-2 bg-green-300 hover:bg-green-500 rounded-md  transition-all text-white font-bold">Login</button>
+      <button className="block mx-auto w-[97.8%] my-4 p-2 bg-neutral-700 hover:bg-neutral-900 rounded-md  transition-all text-white font-bold">Login</button>
     </form>
   )
 }
