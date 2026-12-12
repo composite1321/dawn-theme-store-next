@@ -94,10 +94,9 @@ export default async function handler(
         const User = await db.orm.public.User
           .where({ id: req.body.id })
           .update({ ...req.body });
-
         return res.status(200).json({
           msg: "User Updated",
-          user: User,
+          profile: User,
         });
       }
 

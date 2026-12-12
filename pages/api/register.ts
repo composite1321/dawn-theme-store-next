@@ -52,7 +52,7 @@ export default async function handler(
           process.env.NODE_ENV === "production" ? "; Secure" : ""
         }`  
       )
-      res.status(200).json({ token })
+      res.status(200).json({ user:NewUser,jwt:token })
     }else{
       res.status(200).json({msg:"User With That Email Arleady Exists"})
     }

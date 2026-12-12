@@ -1,4 +1,3 @@
-
 // use prisma-8
 
 model User {
@@ -19,12 +18,23 @@ model User {
   is_admin      Boolean            @default(false)
   is_staff      Boolean            @default(false)
 
-
   created_at    TimestampJsDate(6) @default(now())
   last_modified TimestampJsDate(6) @default(now())
 
-  cards         Card[]
-  carts         Cart[]
+  // All user cards
+  user_cards Card[]
+
+  // All user carts
+  user_carts Cart[] @relation("UserCarts")
+
+  // Currently selected cart
+  current_cart_id Int?  @unique
+  current_cart    Cart? @relation(
+    "CurrentCart",
+    fields: [current_cart_id],
+    references: [id],
+    onDelete: SetNull
+  )
 }
 
 model Card {
@@ -34,8 +44,12 @@ model Card {
   card_exp_year   Int
   card_owner_name Varchar(255)
 
-  user_id         Int
-  user            User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id Int
+  user    User @relation(
+    fields: [user_id],
+    references: [id],
+    onDelete: Cascade
+  )
 }
 
 model Product {
@@ -48,11 +62,21 @@ model Product {
 }
 
 model Cart {
-  id        Int                @id @default(autoincrement())
-  user_id   Int
-  user      User               @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  id Int @id @default(autoincrement())
 
-  items     CartItem[]
+  // Cart owner
+  user_id Int
+  user    User @relation(
+    "UserCarts",
+    fields: [user_id],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  // User who selected this as current cart
+  current_for_user User? @relation("CurrentCart")
+
+  items CartItem[]
 
   createdAt TimestampJsDate(6) @default(now())
   updatedAt TimestampJsDate(6) @default(now())
@@ -65,6 +89,10 @@ model CartItem {
   quantity Int
   price    Int
 
-  cart_id  Int
-  cart     Cart   @relation(fields: [cart_id], references: [id], onDelete: Cascade)
+  cart_id Int
+  cart    Cart @relation(
+    fields: [cart_id],
+    references: [id],
+    onDelete: Cascade
+  )
 }

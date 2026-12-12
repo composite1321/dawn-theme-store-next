@@ -24,7 +24,7 @@ export default async function handler(
         const token = jwt.sign(UserSub, secret, {
            expiresIn: "1h"
         })
-        res.status(200).json({ token })
+        res.status(200).json({ user:User,jwt:token })
       }
     }else{
       res.status(200).json({

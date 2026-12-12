@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'ce7bacb0918dd2afd504bebd5eaf2bfe76121c70a8d87a0172541bc05a56f38a'>;
+  StorageHashBase<'f7edb016ee16eb50218cffec7da2bfe97f935f2f9574e52882ea3efff7246a18'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -318,9 +318,10 @@ export namespace Models {
     id: FieldOutputTypes['public']['Cart']['id'];
     updatedAt: FieldOutputTypes['public']['Cart']['updatedAt'];
     user_id: FieldOutputTypes['public']['Cart']['user_id'];
+    current_for_user: public_User | null;
     items: public_CartItem[];
     user: public_User;
-    readonly [RelationKeys]?: 'items' | 'user';
+    readonly [RelationKeys]?: 'current_for_user' | 'items' | 'user';
   };
   export type public_CartItem = {
     cart_id: FieldOutputTypes['public']['CartItem']['cart_id'];
@@ -347,6 +348,7 @@ export namespace Models {
     city: FieldOutputTypes['public']['User']['city'];
     country_code: FieldOutputTypes['public']['User']['country_code'];
     created_at: FieldOutputTypes['public']['User']['created_at'];
+    current_cart_id: FieldOutputTypes['public']['User']['current_cart_id'];
     email: FieldOutputTypes['public']['User']['email'];
     first_name: FieldOutputTypes['public']['User']['first_name'];
     id: FieldOutputTypes['public']['User']['id'];
@@ -360,9 +362,10 @@ export namespace Models {
     role: FieldOutputTypes['public']['User']['role'];
     state_code: FieldOutputTypes['public']['User']['state_code'];
     zip: FieldOutputTypes['public']['User']['zip'];
-    cards: public_Card[];
-    carts: public_Cart[];
-    readonly [RelationKeys]?: 'cards' | 'carts';
+    current_cart: public_Cart | null;
+    user_cards: public_Card[];
+    user_carts: public_Cart[];
+    readonly [RelationKeys]?: 'current_cart' | 'user_cards' | 'user_carts';
   };
 }
 
@@ -677,6 +680,12 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 6 };
                   readonly many: false;
                 };
+                readonly current_cart_id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly email: {
                   readonly dataType: 'pg/varchar';
                   readonly codecId: 'sql/varchar@1';
@@ -783,9 +792,23 @@ type ContractBase = Omit<
               uniques: readonly [
                 { readonly columns: readonly ['email'] },
                 { readonly columns: readonly ['phone'] },
+                { readonly columns: readonly ['current_cart_id'] },
               ];
               indexes: readonly [];
-              foreignKeys: readonly [];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['current_cart_id'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Cart';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
           };
         };
@@ -891,6 +914,15 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly current_for_user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: '1:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['current_cart_id'];
+                };
+              };
               readonly items: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1057,6 +1089,10 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 6 };
                 };
               };
+              readonly current_cart_id: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly email: {
                 readonly nullable: false;
                 readonly type: {
@@ -1151,7 +1187,16 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly cards: {
+              readonly current_cart: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Cart' };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['current_cart_id'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly user_cards: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Card' };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -1159,7 +1204,7 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['user_id'];
                 };
               };
-              readonly carts: {
+              readonly user_carts: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Cart' };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -1177,6 +1222,7 @@ type ContractBase = Omit<
                 readonly city: { readonly column: 'city' };
                 readonly country_code: { readonly column: 'country_code' };
                 readonly created_at: { readonly column: 'created_at' };
+                readonly current_cart_id: { readonly column: 'current_cart_id' };
                 readonly email: { readonly column: 'email' };
                 readonly first_name: { readonly column: 'first_name' };
                 readonly id: { readonly column: 'id' };

@@ -20,7 +20,7 @@ export default async function handler(
     );
 
     switch(req.query.type){
-      case 'user':
+      case 'one':
         const User = await db.orm.public.User.first({email:sub.email})
         if(User){
           res.status(200).json({
