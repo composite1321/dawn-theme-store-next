@@ -1,5 +1,5 @@
 import { Action } from "../actions/api.actions";
-import * as Interfaces from '@/controller/intefaces'
+import * as Interfaces from '@/controller/interfaces'
 import { APITypes } from "../types";
 
 
@@ -11,6 +11,8 @@ interface IState{
     users:Interfaces.IUser[];
     user:Interfaces.IUser | null;
     profile:Interfaces.IUser | null;
+    msg:string | null;
+    jwt:string | null;
 }
 
 const initState:IState = {
@@ -20,7 +22,9 @@ const initState:IState = {
     product:null,
     users:[],
     user:null,
-    profile:null
+    profile:null,
+    msg:null,
+    jwt:null
 }
 
 
@@ -41,6 +45,14 @@ export default function(state = initState,action:Action){
                 jwt:action.jwt,
                 msg:action.msg
             }
+        case APITypes.LOGOUT:
+            return {
+                ...state,
+                profile:null,
+                jwt:null,
+                msg:null
+            }
+        }
         case APITypes.FETCH_GET_ALL_PRODUCTS:
             return {
                 ...state,

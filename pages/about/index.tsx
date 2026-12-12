@@ -1,10 +1,10 @@
 import { AboutComponents } from '@/components/about'
 import { GlobalComponents } from '@/components/global'
 import React from 'react'
-
-const Page = () => {
+import * as Interfaces from '@/controller/interfaces'
+const Page:React.FC<Interfaces.IPageProps> = ({jwt}) => {
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt} >
       <div className='p-[80px]'>
         <AboutComponents.Gallery 
           imgs={[

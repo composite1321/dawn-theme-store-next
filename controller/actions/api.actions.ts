@@ -1,5 +1,5 @@
 import { APITypes } from "../types"
-import * as Interfaces from '../intefaces'
+import * as Interfaces from '../interfaces'
 
 interface LoginPost{
     type:APITypes.LOGIN_POST,
@@ -12,6 +12,9 @@ interface SignUpPost{
     profile:Interfaces.IUser
     jwt:string;
     msg:string | null;
+}
+interface Logout{
+    type:APITypes.LOGOUT,
 }
 interface FetchGetAllProducts{
     type:APITypes.FETCH_GET_ALL_PRODUCTS,
@@ -65,6 +68,6 @@ interface UpdatePostProfile{
     msg:string | null;
 }
 
-export type Action = LoginPost | SignUpPost | FetchGetAllProducts | FetchGetOneProduct | FetchGetAllUsers | FetchGetOneUser | FetchGetAllCarts | FetchGetOneCart  | UpdatePostCart | UpdatePostProduct | UpdatePostProfile | UpdatePostUser
+export type Action = LoginPost | SignUpPost | Logout | FetchGetAllProducts | FetchGetOneProduct | FetchGetAllUsers | FetchGetOneUser | FetchGetAllCarts | FetchGetOneCart  | UpdatePostCart | UpdatePostProduct | UpdatePostProfile | UpdatePostUser
 
 

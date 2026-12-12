@@ -3,8 +3,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
+import * as ApiActions from '@/controller/action-creators/api.action-creators'
+import { useDispatch } from 'react-redux'
+import { bindActionCreators } from 'redux'
 
-const Nav = () => {
+interface NavProps{
+  jwt:string | null;
+}
+const Nav:React.FC<NavProps> = ({jwt}) => {
+
+  const dispatch = useDispatch()
+  const APIActions = bindActionCreators(ApiActions,dispatch)
+
   return (
     <div className="nav border-b-1 border-neutral-200 py-[20px] px-[80px] flex justify-between items-center">
       <div className="nav-column flex">
@@ -27,6 +37,10 @@ const Nav = () => {
         <Image src="/assets/magnifer-icon.png" alt='icon' width={20} height={20} />
         <Image src="/assets/profile-icon.png" alt='icon' width={20} height={20} />
         <Image src="/assets/cart-icon.png" alt='icon' width={20} height={20} />
+        {!jwt 
+          ? <Link href="/login" className='font-bold css-text-body-1'>Login</Link>
+          : <Link href="#" onClick={()=>APIActions.logout()} className='font-bold css-text-body-1'>Logout</Link>
+        }
       </div>
     </div>
   )

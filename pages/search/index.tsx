@@ -1,10 +1,10 @@
 import { GlobalComponents } from '@/components/global'
 import { SearchComponents } from '@/components/search'
 import React from 'react'
-
-const Page = () => {
+import * as Interfaces from '@/controller/interfaces'
+const Page:React.FC<Interfaces.IPageProps> = ({jwt}) => {
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt}>
       <SearchComponents.Search />
     </GlobalComponents.Layout>
   )

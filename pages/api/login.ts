@@ -24,6 +24,12 @@ export default async function handler(
         const token = jwt.sign(UserSub, secret, {
            expiresIn: "1h"
         })
+      res.setHeader(
+        "Set-Cookie",
+          `dawn-jwt=${token}; HttpOnly; Path=/; Max-Age=86400; SameSite=Strict${
+          process.env.NODE_ENV === "production" ? "; Secure" : ""
+        }`  
+      )
         res.status(200).json({ user:User,jwt:token })
       }
     }else{

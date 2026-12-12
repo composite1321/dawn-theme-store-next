@@ -1,7 +1,7 @@
 import { createStore,compose, applyMiddleware } from 'redux'
 import * as thunk from 'redux-thunk'
 import { reducers } from './reducers/root.reducer'
-import * as Intefaces from '@/controller/intefaces'
+import * as Intefaces from '@/controller/interfaces'
 
 const middleware = [thunk.thunk]
 

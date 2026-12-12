@@ -1,6 +1,6 @@
 import React from 'react'
 import { GlobalComponents } from '../global'
-import * as Intefaces from '@/controller/intefaces'
+import * as Intefaces from '@/controller/interfaces'
 
 interface ResultProps{
   items:Intefaces.IProduct[];

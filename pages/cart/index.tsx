@@ -1,10 +1,9 @@
 import { CartComponents } from '@/components/cart'
 import { GlobalComponents } from '@/components/global'
 import React, { useEffect, useState } from 'react'
-import * as Interfaces from '@/controller/intefaces'
+import * as Interfaces from '@/controller/interfaces'
 import axios from 'axios'
-
-const Page = () => {
+const Page:React.FC<Interfaces.IPageProps> = ({jwt}) => {
   const [products,setProducts] = useState<Interfaces.IProduct[]>([])
 
   const fetchTmpProducts = async()=>{
@@ -20,7 +19,7 @@ const Page = () => {
   },[])
   
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt}>
       <div className='px-[80px]'>
         <CartComponents.ItemsComponents.Items />
         <CartComponents.Summary />

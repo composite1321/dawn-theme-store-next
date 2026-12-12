@@ -1,5 +1,5 @@
 import { Action } from "../actions/shop.actions";
-import * as Intefaces from '@/controller/intefaces'
+import * as Intefaces from '@/controller/interfaces'
 
 
 

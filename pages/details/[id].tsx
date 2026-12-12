@@ -1,13 +1,13 @@
 import { DetailsComponents } from '@/components/details';
 import { GlobalComponents } from '@/components/global'
 import React from 'react'
-
+import * as Interfaces from '@/controller/interfaces'
 interface PageProps{
   id:string;
 }
-const Page:React.FC<PageProps> = ({id}) => {
+const Page:React.FC<PageProps & Interfaces.IPageProps> = ({id,jwt}) => {
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt} >
       <div className="flex justify-between items-start">
         <DetailsComponents.ImageComponents.Images imgs={[
           `/assets/details-1.png`,

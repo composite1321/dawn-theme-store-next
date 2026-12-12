@@ -2,9 +2,9 @@ import { GlobalComponents } from '@/components/global'
 import { GalleryComponents } from '@/components/gallery'
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import * as Interfaces from '@/controller/interfaces'
 
-
-const Page = () => {
+const Page:React.FC<Interfaces.IPageProps> = ({jwt}) => {
 
   const row1Ref = useRef<HTMLDivElement | null>(null)
   const row2Ref = useRef<HTMLDivElement | null>(null)
@@ -107,7 +107,7 @@ const Page = () => {
   },[])
 
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt}>
       <div ref={row1Ref} className="gallery-row px-[80px] flex gap-3">
         <GalleryComponents.GalleryImage innerRef={img1Ref} className='gsap-left lg:w-3/4 2xl:h-[600px] overflow-hidden' img='/assets/gallery-1.png'/>
         <GalleryComponents.GalleryImage innerRef={img2Ref} className='gsap-right lg:w-1/4 2xl:h-[600px] overflow-hidden' img='/assets/gallery-2.png'/>

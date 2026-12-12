@@ -54,3 +54,7 @@ export interface ICartItem{
     price:number;
     cart_id:number;
 }
+
+export interface IPageProps{
+    jwt:string;
+}

@@ -1,5 +1,5 @@
 import React from 'react'
-import * as Intefaces from '@/controller/intefaces'
+import * as Intefaces from '@/controller/interfaces'
 import Image from 'next/image'
 
 interface ItemProps{

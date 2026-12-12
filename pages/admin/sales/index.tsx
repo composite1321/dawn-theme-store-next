@@ -1,9 +1,10 @@
 import { GlobalComponents } from '@/components/global'
 import React from 'react'
+import * as Interfaces from '@/controller/interfaces'
 
-const Page = () => {
+const Page:React.FC<Interfaces.IPageProps> = ({jwt}) => {
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt} >
       page
     </GlobalComponents.Layout>
   )

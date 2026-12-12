@@ -1,22 +1,12 @@
-import Image from "next/image";
 import { GlobalComponents } from "@/components/global";
 import { HomeComponents } from "@/components/home";
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
-import * as ApiActions from '@/controller/action-creators/api.action-creators'
-import { bindActionCreators } from "redux";
+import * as Interfaces from '@/controller/interfaces'
 
-export default function Home() {
+export const Home:React.FC<Interfaces.IPageProps> = ({jwt}) => {
 
-  const dispatch = useDispatch()
-  const APIActions = bindActionCreators(ApiActions,dispatch)
-
-  useEffect(()=>{
-    APIActions.fetchProducts()
-  },[])
 
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt}>
       <GlobalComponents.Hero 
         title="Industrial design meets fashion" 
         subtitle="A typical leather goods" 
@@ -46,3 +36,5 @@ export default function Home() {
     </GlobalComponents.Layout>
   );
 }
+
+export default Home

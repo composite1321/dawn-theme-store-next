@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import View from './view.component'
 import axios from 'axios';
-import * as Interfaces from '@/controller/intefaces'
+import * as Interfaces from '@/controller/interfaces'
 import Button from './button.component';
 import gsap from 'gsap';
 

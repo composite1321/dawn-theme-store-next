@@ -1,5 +1,5 @@
 import React from 'react'
-import * as Intefaces from '@/controller/intefaces'
+import * as Intefaces from '@/controller/interfaces'
 import Item from './item.component'
 
 

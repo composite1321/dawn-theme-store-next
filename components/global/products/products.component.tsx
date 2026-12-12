@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { GlobalComponents } from '..'
 import { useSelector } from 'react-redux'
 import { State } from '@/controller/reducers/root.reducer'
-import * as Intefaces from '@/controller/intefaces'
+import * as Intefaces from '@/controller/interfaces'
 import gsap from 'gsap'
 const Products = () => {
 

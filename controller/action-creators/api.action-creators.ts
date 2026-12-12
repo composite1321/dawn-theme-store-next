@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Dispatch } from 'redux'; 
 import { APITypes } from '../types';
-import * as Interfaces from '../intefaces'
+import * as Interfaces from '../interfaces'
 
 const client = axios.create({
     baseURL:'/api'
@@ -43,6 +43,21 @@ export const signUpPost = (user:Interfaces.IUser) => async(dispatch:Dispatch)=>{
             msg:err
         })
     }
+}
+export const logout = () => async(dispatch:Dispatch)=>{
+    try{
+        await client.get('/api/logout')
+        dispatch({
+            type:APITypes.LOGOUT
+        })
+    } catch(err){
+        console.log(err)
+        dispatch({
+            type:APITypes.LOGOUT
+        })
+        throw new Error("Logout Not Realized")
+    }   
+    
 }
 export const fetchGetAllUsers = () => async(dispatch:Dispatch)=>{
     try{

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import React, { useRef } from 'react'
-import * as Iterfaces from '@/controller/intefaces'
+import * as Iterfaces from '@/controller/interfaces'
 import gsap from 'gsap'
 
 

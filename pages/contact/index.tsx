@@ -1,10 +1,10 @@
 import { ContactComponents } from '@/components/contact'
 import { GlobalComponents } from '@/components/global'
 import React from 'react'
-
-const Page = () => {
+import * as Interfaces from '@/controller/interfaces'
+const Page:React.FC<Interfaces.IPageProps> = ({jwt}) => {
   return (
-    <GlobalComponents.Layout>
+    <GlobalComponents.Layout jwt={jwt}>
       <ContactComponents.Info 
         content={[
             `Monday – Friday: 10:00am – 7:30pm`,

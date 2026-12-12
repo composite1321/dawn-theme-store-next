@@ -3,11 +3,17 @@ import Nav from './nav.component'
 import Footer from './footer/footer.component'
 import SEO from './seo.component'
 
-const Layout:React.FC<{ children:React.ReactNode }> = ({children}) => {
+
+interface LayoutProps{ 
+  children:React.ReactNode 
+  jwt:string;
+}
+
+const Layout:React.FC<LayoutProps> = ({children,jwt}) => {
   return (
     <div className='page'>
       <SEO />
-      <Nav />
+      <Nav jwt={jwt} />
       {children}
       <Footer />
     </div>
