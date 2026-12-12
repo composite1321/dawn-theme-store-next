@@ -49,10 +49,9 @@ export default function(state = initState,action:Action){
             return {
                 ...state,
                 profile:null,
-                jwt:null,
-                msg:null
+                jwt:action.jwt,
+                msg:action.msg
             }
-        }
         case APITypes.FETCH_GET_ALL_PRODUCTS:
             return {
                 ...state,

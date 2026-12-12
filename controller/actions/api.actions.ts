@@ -15,6 +15,8 @@ interface SignUpPost{
 }
 interface Logout{
     type:APITypes.LOGOUT,
+    jwt:string;
+    msg:string;
 }
 interface FetchGetAllProducts{
     type:APITypes.FETCH_GET_ALL_PRODUCTS,

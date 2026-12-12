@@ -46,14 +46,18 @@ export const signUpPost = (user:Interfaces.IUser) => async(dispatch:Dispatch)=>{
 }
 export const logout = () => async(dispatch:Dispatch)=>{
     try{
-        await client.get('/api/logout')
+        const res = await client.get('/api/logout')
+        const data = await res.data
         dispatch({
-            type:APITypes.LOGOUT
+            type:APITypes.LOGOUT,
+            msg:"Logged Out Succefully",
+            jwt:res.data.jwt
         })
     } catch(err){
         console.log(err)
         dispatch({
-            type:APITypes.LOGOUT
+            type:APITypes.LOGOUT,
+            msg:err,
         })
         throw new Error("Logout Not Realized")
     }   
