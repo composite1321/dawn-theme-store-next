@@ -1,4 +1,7 @@
-.collection-nav-menu,.footer-foot-menu{
+.nav-menu-link:hover{
+    filter: invert(0.5);
+}
+.nav-menu,.collection-nav-menu,.footer-foot-menu{
     box-shadow: 0px 0px 50px rgba(0,0,0,0.15);
 }
 .details-accordion-item-content{

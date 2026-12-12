@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import Menu from './menu.component';
-import gsap from 'gsap';
+import { handleMenu } from '@/lib/handleMenu';
 
 interface IState{
     name:string;
@@ -18,21 +18,6 @@ interface MenuWrapperProps{
 const MenuWrapper:React.FC<MenuWrapperProps> = ({active,setActive,content1,content2,content3}) => {
 
   const menuRef = useRef<HTMLDivElement>(null)
-
-  const handleMenu = (ref:HTMLDivElement | null) =>{
-    if(ref){
-        if(!ref.classList.contains('--open')){
-            ref.classList.remove('hidden')
-            ref.classList.add('--open')
-            gsap.fromTo(ref,{y:50,opacity:0,rotateY:60},{y:0,rotateY:0,opacity:1,duration:0.3})
-        }else{
-            gsap.fromTo(ref,{y:0,opacity:1,rotateY:0},{y:50,rotateY:60,opacity:0,duration:0.3,onComplete:()=>{
-                ref.classList.add('hidden')
-                ref.classList.remove('--open')
-            }})
-        }
-    }
-  }
 
   return (
     <div className="footer-foot-menu-wrapper relative top-0 left-0 w-[100%]">
