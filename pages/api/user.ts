@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import jwt from 'jsonwebtoken'
-import { db } from '@/prisma/db'
+import { UserController } from './controllers/user.controller'
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
@@ -12,34 +12,27 @@ export default async function handler(
     
     const header = req.headers.authorization
     const token = header?.startsWith("Bearer ") ? header.split(" ")[1] : null
+    let sub = undefined
 
-
-    const sub = jwt.verify(
-      token,
-      process.env.JWT_SECRET!
-    );
-
-    switch(req.query.type){
-      case 'one':
-        const User = await db.orm.public.User.first({email:sub.email})
-        if(User){
-          res.status(200).json({
-            user:User  
-          });
-        }else{
-          res.status(401).json({msg:"Content Not Found"})
-        }
-        break
-      case 'all':
-        const Users = await db.orm.public.User.all()
-         if(Users){
-          res.status(200).json({
-            users:Users
-          });
-        }else{
-          res.status(401).json({msg:"Content Not Found"})
-        }
+    if(token){
+      sub = jwt.verify(
+        token,
+        process.env.JWT_SECRET!
+      );
     }
-    res.status(500).json({msg:"Error Internal"})
+
+    if(sub){
+
+      switch(req.query.type){
+        case 'one':
+          return UserController.getOne(sub,res)
+        case 'all':
+            return UserController.getAll(res)
+        default:
+            return res.status(404).json({msg:"Bad Operation Type"})
+          } 
+    }else{
+            return res.status(409).json({msg:"Not Authorized"})
+    }
   }
 }

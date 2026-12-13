@@ -1,7 +1,11 @@
 
 import type { NextApiRequest, NextApiResponse } from "next";
-import { db } from "@/prisma/db";
 import * as argon2 from "argon2";
+import { UserController } from "./controllers/user.controller";
+import { jwt } from 'jsonwebtoken'
+import { UserService } from "./service/user.service";
+import { CartController } from "./controllers/cart.controller";
+import { ProductController } from "./controllers/product.controller";
 
 export default async function handler(
   req: NextApiRequest,
@@ -14,9 +18,16 @@ export default async function handler(
   try {
     let role = "user";
 
-    const CurrentUser = await db.orm.public.User.first({
-      id: req.body.id,
-    });
+     const header = req.headers.authorization
+    const token = header?.startsWith("Bearer ") ? header.split(" ")[1] : null
+    
+    
+    const sub = jwt.verify(
+      token,
+      process.env.JWT_SECRET!
+    );
+
+    const CurrentUser = await new UserService().getOne(sub)
 
     if (CurrentUser?.is_admin) {
       role = "admin";
@@ -36,19 +47,7 @@ export default async function handler(
             parallelism: 4,
             hashLength: 32,
           });
-
-          const User = await db.orm.public.User
-            .where({ id: req.body.id })
-            .update({
-              ...req.body,
-              password: hash,
-              role: role,
-            });
-
-          return res.status(200).json({
-            msg: "User Updated",
-            user: User,
-          });
+          return UserController.update(req,res,hash,role)
         }
 
         return res.status(403).json({
@@ -58,14 +57,7 @@ export default async function handler(
 
       case "product": {
         if (role === "admin" || role === "staff") {
-          const Product = await db.orm.public.User
-            .where({ id: req.body.id })
-            .update({ ...req.body });
-
-          return res.status(200).json({
-            msg: "User Updated",
-            product: Product,
-          });
+          return ProductController.update(req,res)
         }
 
         return res.status(403).json({
@@ -75,14 +67,7 @@ export default async function handler(
 
       case "cart": {
         if (role === "admin" || role === "staff") {
-          const Cart = await db.orm.public.User
-            .where({ id: req.body.id })
-            .update({ ...req.body });
-
-          return res.status(200).json({
-            msg: "User Updated",
-            cart: Cart,
-          });
+          return await CartController.update(req,res)
         }
 
         return res.status(403).json({
@@ -91,13 +76,7 @@ export default async function handler(
       }
 
       case "profile": {
-        const User = await db.orm.public.User
-          .where({ id: req.body.id })
-          .update({ ...req.body });
-        return res.status(200).json({
-          msg: "User Updated",
-          profile: User,
-        });
+        return UserController.updateProfile(req,res)
       }
 
       default:

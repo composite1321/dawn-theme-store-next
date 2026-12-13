@@ -33,7 +33,6 @@ export interface IUser{
 export interface ICart{
     id:number;
     user_id:number;
-    current_for_user:IUser;
     items:ICartItem[]
     createdAt:string;
     updatedAt:string;
