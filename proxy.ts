@@ -10,6 +10,6 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    '/api/routes/:path*'
+    '/api/routes/main/:path*'
     ],
 };
