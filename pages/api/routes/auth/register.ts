@@ -46,12 +46,7 @@ export default async function handler(
           expiresIn: "1h"
        })
 
-      res.setHeader(
-        "Set-Cookie",
-          `dawn-jwt=${token}; HttpOnly; Path=/; Max-Age=86400; SameSite=Strict${
-          process.env.NODE_ENV === "production" ? "; Secure" : ""
-        }`  
-      )
+      res.setHeader("Set-Cookie",`dawn-jwt=${token}; HttpOnly; Path=/; Max-Age=86400; SameSite=Strict${process.env.NODE_ENV === "production" ? "; Secure" : ""}`);
       res.status(200).json({ user:NewUser,jwt:token })
     }else{
       res.status(200).json({msg:"User With That Email Arleady Exists"})

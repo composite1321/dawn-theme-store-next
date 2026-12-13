@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import jwt from "jsonwebtoken";
 import { db } from "@/prisma/db";
 export const authMiddleware = async(request:NextRequest) => {
+  
   const apiToken = request.headers.get("x-dawn-jwt");
 
   if (!apiToken) {

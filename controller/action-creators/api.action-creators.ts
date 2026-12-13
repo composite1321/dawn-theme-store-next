@@ -3,12 +3,17 @@ import { Dispatch } from 'redux';
 import { APITypes } from '../types';
 import * as Interfaces from '../interfaces'
 
+const authClient = axios.create({
+    baseURL:'/api/auth',
+})
+
 const client = axios.create({
-    baseURL:'/api'
+    baseURL:'/api/routes/main',
+    withCredentials:true
 })
 export const loginPost = (email:string,password:string) => async(dispatch:Dispatch)=>{
     try{
-        const res = await client.post(`/login`,{email,password})
+        const res = await authClient.post(`/login`,{email,password})
         const data = await res.data
         dispatch({
             type:APITypes.LOGIN_POST,
@@ -27,7 +32,7 @@ export const loginPost = (email:string,password:string) => async(dispatch:Dispat
 }
 export const signUpPost = (user:Interfaces.IUser) => async(dispatch:Dispatch)=>{
     try{
-        const res = await client.post(`/register`,user)
+        const res = await authClient.post(`/register`,user)
         const data = await res.data
         dispatch({
             type:APITypes.LOGIN_POST,
@@ -46,7 +51,7 @@ export const signUpPost = (user:Interfaces.IUser) => async(dispatch:Dispatch)=>{
 }
 export const logout = () => async(dispatch:Dispatch)=>{
     try{
-        const res = await client.get('/api/logout')
+        const res = await authClient.get('/api/logout')
         const data = await res.data
         dispatch({
             type:APITypes.LOGOUT,

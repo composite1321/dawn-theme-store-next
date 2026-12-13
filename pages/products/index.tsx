@@ -9,9 +9,13 @@ const Page:React.FC<Interfaces.IPageProps>= ({jwt}) => {
   const itemsRef = useRef<HTMLDivElement | null>(null)
 
   const fetchTmpProducts = async()=>{
-    const res = await axios.get('/api/product?type=all')
-    const data = await res.data
-    setProducts(data.products)
+    if(window !== 'undefined'){
+      const res = await axios.get('/api/routes/main/product?type=all',{
+        withCredentials:true
+      })
+      const data = await res.data
+      setProducts(data.products)
+    }
   }
 
   useEffect(()=>{

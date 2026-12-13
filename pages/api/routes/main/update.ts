@@ -1,11 +1,11 @@
 
 import type { NextApiRequest, NextApiResponse } from "next";
 import * as argon2 from "argon2";
-import { UserController } from "./controllers/user.controller";
+import { UserController } from "../../controllers/user.controller";
 import { jwt } from 'jsonwebtoken'
-import { UserService } from "./service/user.service";
-import { CartController } from "./controllers/cart.controller";
-import { ProductController } from "./controllers/product.controller";
+import { UserService } from "../../service/user.service";
+import { CartController } from "../../controllers/cart.controller";
+import { ProductController } from "../../controllers/product.controller";
 
 export default async function handler(
   req: NextApiRequest,

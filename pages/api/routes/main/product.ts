@@ -1,5 +1,5 @@
   import type { NextApiRequest, NextApiResponse} from "next";
-import { ProductController } from "./controllers/product.controller";
+import { ProductController } from "../../controllers/product.controller";
   export default async function handler(
     req: NextApiRequest,
     res: NextApiResponse

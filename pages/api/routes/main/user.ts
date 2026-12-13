@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import jwt from 'jsonwebtoken'
-import { UserController } from './controllers/user.controller'
+import { UserController } from '../../controllers/user.controller'
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
