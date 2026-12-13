@@ -1,9 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { CartController } from "../../controllers/cart.controller";
+import { cors } from "@/lib/cors";
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
+    if(cors(req,res)) return
+  
   if (req.method === "POST") {
     return res.status(405).json({ msg: "Method not allowed" });
   }

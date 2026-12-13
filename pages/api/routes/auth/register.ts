@@ -2,11 +2,13 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import jwt from 'jsonwebtoken'
 import * as argon2 from 'argon2'
 import { db } from '@/prisma/db'
+import { cors } from "@/lib/cors";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
+  if(cors(req,res)) return
   if (req.method !== "POST") {
     return res.status(405).json({ msg: "Method not allowed" });
   }

@@ -6,11 +6,14 @@ import { jwt } from 'jsonwebtoken'
 import { UserService } from "../../service/user.service";
 import { CartController } from "../../controllers/cart.controller";
 import { ProductController } from "../../controllers/product.controller";
+import { cors } from "@/lib/cors";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
+    if(cors(req,res)) return
+  
   if (req.method !== "POST") {
     return res.status(405).json({ msg: "Method not allowed" });
   }

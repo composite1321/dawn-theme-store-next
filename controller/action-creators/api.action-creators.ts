@@ -9,7 +9,10 @@ const authClient = axios.create({
 
 const client = axios.create({
     baseURL:'/api/routes/main',
-    withCredentials:true
+    withCredentials:true,
+    headers: {
+        "Content-Type": "application/json",
+    },
 })
 export const loginPost = (email:string,password:string) => async(dispatch:Dispatch)=>{
     try{
